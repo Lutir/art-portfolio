@@ -18,7 +18,7 @@ npm run build
 npm start
 ```
 
-Lint uses ESLint with `eslint.config.mjs`. Use Node 22 or 24. The project assumes a Next-capable host such as Vercel, including its image optimizer, rather than a plain static-file host. No environment variables are required. Canonical production origin is configured in `data/site.ts`; update it when deploying to a different domain. Vercel Analytics is retained and mounted in the root layout.
+Lint uses ESLint with `eslint.config.mjs`. Use Node 24 to match the production runtime. The project assumes a Next-capable host such as Vercel, including its image optimizer, rather than a plain static-file host. No environment variables are required. Canonical production origin is configured in `data/site.ts`; update it when deploying to a different domain. Vercel Analytics is retained and mounted in the root layout.
 
 ## Architecture
 
