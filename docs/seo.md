@@ -12,13 +12,13 @@ Optionally verify the site in [Bing Webmaster Tools](https://www.bing.com/webmas
 
 ## Maintaining artwork SEO
 
-`data/artworks.ts` supports optional `seoTitle`, `seoDescription`, `subject`, `location`, and `keywords`. The SEO title excludes the artist suffix: the metadata helper adds ` — Ritul Jain` once. Without overrides, the visible title and existing description remain the metadata fallback. Keep descriptions concise and factual; keep subject/location/keyword fields grounded in the work, with only a few relevant phrases. The three initial overrides cover Mount Rainier, Gas Works Park, and The Cat on the Window.
+`data/artworks.ts` supports optional `seoTitle`, `seoDescription`, `subject`, `location`, and `keywords`. The SEO title excludes the artist suffix: the metadata helper adds ` — Ritul Jain` once. The default title pairs the painting name with its medium. Give each new work a concise, specific `seoDescription`. Otherwise the page uses the full artist note. Describe what is visible in `alt` and use only verified subjects and locations.
 
 Visible titles and descriptions remain independent of SEO overrides. Every artwork retains its own Open Graph/Twitter image, descriptive alt text, dimensions, crawlable detail route, and navigation links. Keep public image filenames stable.
 
-`data/schema.ts` provides global Person schema plus each artwork's VisualArtwork and Home → Work → artwork BreadcrumbList. Only existing public profile links are used. Schema includes no price, ownership, physical dimensions, or other unsupported claims. Creation months do not establish an exact creation day, so `dateCreated` is omitted.
+`data/schema.ts` provides global Person schema, homepage WebSite markup and each artwork’s VisualArtwork and Home → Work → artwork BreadcrumbList. Only existing public profile links are used. Schema includes no price, ownership, physical dimensions, or other unsupported claims. Creation months do not establish an exact creation day, so `dateCreated` is omitted.
 
-The sitemap retains every page. The repository now uses Next.js 16; consider [native image sitemap support](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap#image-sitemaps) in a follow-up SEO pass. Absolute original image URLs are already included in VisualArtwork schema. No custom sitemap workaround was introduced. `lastModified` is intentionally omitted because reliable page/content update dates are not tracked. Do not substitute painting creation dates or build/request timestamps. If editorial update dates are maintained later, use those dates for the affected entries.
+The sitemap lists the homepage, gallery, About page and each painting. Each artwork page points to its original image using the [image sitemap extension](https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps). The About page lists the portrait. Keep these URLs crawlable. Add `lastModified` only if reliable page edit dates become available.
 
 Validate structured data with the [Schema.org validator](https://validator.schema.org/) and supported search features with [Google's Rich Results Test](https://search.google.com/test/rich-results). VisualArtwork describes the work using [Schema.org](https://schema.org/VisualArtwork); it does not promise a Google rich-result feature.
 
@@ -26,4 +26,4 @@ Validate structured data with the [Schema.org validator](https://validator.schem
 
 Run `npm run typecheck`, `npm run lint`, and `npm run build`. Inspect rendered HTML for `/`, `/gallery`, `/about`, and artwork pages: production canonical, distinct title/description, correct social image, parseable JSON-LD, article/h1, and ordinary navigation anchors. Check `/robots.txt`, `/sitemap.xml`, and the original image URLs.
 
-A future content improvement is to finish the existing truncated “Cafe Terrace at Night” description with the artist's own wording. Do not invent the missing story. Accurate editorial update dates would also enable useful sitemap `lastModified` values.
+Check that the gallery links to each artwork with JavaScript disabled. Confirm each sitemap image resolves and matches the page’s social preview. Check the homepage for a single featured painting request and a matching caption after hydration.

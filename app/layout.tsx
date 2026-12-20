@@ -22,13 +22,6 @@ export const metadata: Metadata = {
     "Paintings by Ritul Jain. Mountains, cats, quiet places, and things seen along the way. Made in Seattle.",
   authors: [{ name: "Ritul Jain" }],
   creator: "Ritul Jain",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    siteName: "Ritul Jain",
-    images: ["/the_house_in_the_valley.jpg"],
-  },
-  twitter: { card: "summary_large_image" },
 };
 export default function RootLayout({
   children,

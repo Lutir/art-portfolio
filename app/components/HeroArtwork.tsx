@@ -1,14 +1,10 @@
-"use client";
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Artwork } from "@/data/artworks";
 import type { CSSProperties } from "react";
+import { paintingSizes } from "./paintingSizes";
 
-export default function HeroArtwork({ artworks }: { artworks: Artwork[] }) {
-  const [hero] = useState(
-    () => artworks[Math.floor(Math.random() * artworks.length)],
-  );
+export default function HeroArtwork({ hero }: { hero: Artwork }) {
   return (
     <section
       className="single-painting"
@@ -21,12 +17,8 @@ export default function HeroArtwork({ artworks }: { artworks: Artwork[] }) {
           alt={hero.alt}
           width={hero.width}
           height={hero.height}
-          sizes={
-            hero.orientation === "vertical"
-              ? "(max-width: 767px) 90vw, 55vw"
-              : "(max-width: 767px) 100vw, 85vw"
-          }
-          priority
+          sizes={paintingSizes(hero, "hero")}
+          preload
         />
       </Link>
       <div className="single-painting-caption">

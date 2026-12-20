@@ -1,12 +1,15 @@
 import type { MetadataRoute } from "next";
 import { artworks } from "@/data/artworks";
-import { siteUrl } from "@/data/site";
+import { portrait, siteUrl } from "@/data/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   // Omit lastModified until reliable content-update dates are maintained.
   return [
-    "",
-    "/gallery",
-    "/about",
-    ...artworks.map((a) => `/gallery/${a.slug}`),
-  ].map((path) => ({ url: `${siteUrl}${path}` }));
+    { url: `${siteUrl}/` },
+    { url: `${siteUrl}/gallery` },
+    { url: `${siteUrl}/about`, images: [`${siteUrl}${portrait.src}`] },
+    ...artworks.map((a) => ({
+      url: `${siteUrl}/gallery/${a.slug}`,
+      images: [`${siteUrl}${a.src}`],
+    })),
+  ];
 }

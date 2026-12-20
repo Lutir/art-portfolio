@@ -1,5 +1,5 @@
 import type { Artwork } from "./artworks";
-import { blog, siteUrl } from "./site";
+import { blog, portrait, siteName, siteUrl } from "./site";
 
 // Escape markup so future descriptions cannot terminate the JSON-LD script.
 export function serializeJsonLd(value: unknown): string {
@@ -10,11 +10,21 @@ export const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   "@id": `${siteUrl}/#artist`,
-  name: "Ritul Jain",
+  name: siteName,
   url: siteUrl,
+  image: `${siteUrl}${portrait.src}`,
   jobTitle: "Artist",
   sameAs: [blog],
   description: "Seattle-based artist working in acrylic and oil.",
+};
+
+export const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  url: `${siteUrl}/`,
+  name: siteName,
+  creator: { "@id": personSchema["@id"] },
 };
 
 export function artworkSchema(artwork: Artwork) {
@@ -27,6 +37,7 @@ export function artworkSchema(artwork: Artwork) {
     description: artwork.description,
     image: `${siteUrl}${artwork.src}`,
     url,
+    mainEntityOfPage: url,
     creator: { "@type": "Person", "@id": personSchema["@id"], name: "Ritul Jain" },
     artMedium: artwork.medium,
     artform: "Painting",

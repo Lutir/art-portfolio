@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { pageMetadata, blog } from "@/data/site";
+import Link from "next/link";
+import { pageMetadata, blog, portrait } from "@/data/site";
 export const metadata = pageMetadata(
-  "About",
+  "About the Seattle Artist",
   "Ritul Jain paints in Seattle, inspired by Washington landscapes, travels, and everyday moments.",
   "/about",
-  "/ritul-jain-about-me.jpg",
+  portrait,
 );
 export default function About() {
   return (
@@ -12,12 +13,12 @@ export default function About() {
       <div className="about-layout">
         <div className="about-image">
           <Image
-            src="/ritul-jain-about-me.jpg"
-            alt="Ritul Jain"
-            width={3024}
-            height={4032}
+            src={portrait.src}
+            alt={portrait.alt}
+            width={portrait.width}
+            height={portrait.height}
             sizes="(max-width: 767px) 200px, 350px"
-            priority
+            preload
           />
         </div>
         <div className="about-copy">
@@ -43,6 +44,7 @@ export default function About() {
             the grand landscapes and the subtle moments of everyday life.
           </p>
           <div className="about-links">
+            <Link href="/gallery">VIEW PAINTINGS →</Link>
             <a href={blog} target="_blank" rel="noreferrer">
               MY BLOG ↗
             </a>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { artworks, orderedArtworks, getArtwork } from "@/data/artworks";
 import { artworkSchema, breadcrumbSchema, serializeJsonLd } from "@/data/schema";
 import { pageMetadata } from "@/data/site";
+import { paintingSizes } from "@/app/components/paintingSizes";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return artworks.map(({ slug }) => ({ slug }));
@@ -12,7 +13,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = getArtwork(slug);
   if (!a) notFound();
-  return pageMetadata(a.seoTitle ?? a.title, a.seoDescription ?? a.description, `/gallery/${a.slug}`, a.src);
+  const medium = a.medium === "Acrylic/Oil" ? "Acrylic and Oil" : a.medium;
+  return pageMetadata(
+    a.seoTitle ?? `${a.title} | ${medium} Painting`,
+    a.seoDescription ?? a.description,
+    `/gallery/${a.slug}`,
+    a,
+  );
 }
 export default async function ArtworkPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -41,8 +48,8 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
         alt={a.alt}
         width={a.width}
         height={a.height}
-        priority
-        sizes="(max-width: 767px) 100vw, 85vw"
+        preload
+        sizes={paintingSizes(a, "detail")}
       />
       <div className="detail-copy">
         <h1>{a.title}</h1>

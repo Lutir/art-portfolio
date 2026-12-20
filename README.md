@@ -1,6 +1,6 @@
 # Ritul Jain — Paintings & other things
 
-An artwork-first portfolio built with Next.js 14 App Router, React 18, TypeScript, Tailwind CSS, custom CSS, and `next/image`. Warm paper, oversized type, uncropped paintings, and an editorial selected-work sequence. There is no store or checkout.
+An artwork-first portfolio built with Next.js 16 App Router, React 19, TypeScript, Tailwind CSS, custom CSS, and `next/image`. Warm paper, oversized type, uncropped paintings, and a filterable gallery. There is no store or checkout.
 
 ## Development
 
@@ -18,13 +18,13 @@ npm run build
 npm start
 ```
 
-Lint uses the supported Next 14 `next lint` command with `.eslintrc.json`. Node 20 or newer is recommended. The project assumes a Next-capable host such as Vercel, including its image optimizer, rather than a plain static-file host. No environment variables are required. Canonical production origin is configured in `data/site.ts`; update it when deploying to a different domain. Vercel Analytics is retained and mounted in the root layout.
+Lint uses ESLint with `eslint.config.mjs`. Use Node 22 or 24. The project assumes a Next-capable host such as Vercel, including its image optimizer, rather than a plain static-file host. No environment variables are required. Canonical production origin is configured in `data/site.ts`; update it when deploying to a different domain. Vercel Analytics is retained and mounted in the root layout.
 
 ## Architecture
 
 - `data/artworks.ts`: the single typed catalogue, original descriptions, explicit stable slugs, real image dimensions, and deterministic newest-first ordering.
 - `data/site.ts`: verified social URLs, canonical origin, shared SEO metadata helper.
-- `app/page.tsx`: minimal homepage with one random painting selected on each fresh server request (`force-dynamic`), plus a short personal note and archive link.
+- `app/page.tsx`: minimal homepage with one random painting selected on each fresh server request (using `connection()` and request-scoped React caching), plus a short personal note and archive link.
 - `app/gallery/page.tsx`: server-rendered archive entry point.
 - `app/components/ArtworkArchive.tsx`: small client component for All/Oil/Acrylic filtering. Mixed Acrylic/Oil appears in both filters. Default content is prerendered.
 - `app/gallery/[slug]/page.tsx`: statically generated artwork pages, metadata, and circular previous/next links.
@@ -48,7 +48,7 @@ The public label is WORK; `/gallery` remains the archive URL. Existing `#artwork
 
    ```ts
    {
-     id: 17, // a new, unique number
+     id: 25, // a new, unique number
      slug: "your-painting", // unique lowercase words separated by hyphens
      src: "/art/your-painting.jpg",
      width: 4000, // replace with actual pixels
@@ -56,6 +56,7 @@ The public label is WORK; `/gallery` remains the archive URL. Existing `#artwork
      alt: "Describe what is visible in your painting",
      title: "Your Painting",
      description: "Your own words about making it.",
+     seoDescription: "A short, specific summary of the painting for search and sharing.",
      medium: "Acrylic", // "Oil", "Acrylic", or "Acrylic/Oil"
      year: "September, 2026", // full English month, comma, four-digit year
      orientation: "horizontal", // or "vertical"
@@ -79,6 +80,6 @@ Public inspection of [Shrig Shop](https://shrigshop.com/en-us) showed a custom `
 
 ## Preservation and audit
 
-All 16 catalogued works and their source descriptions, categories, media, dates, orientations and original image paths are preserved. All files under `public/`, including HD copies and `under_the_moonlight.jpg`, remain byte-for-byte intact. The latter has no catalogue metadata, so it remains an asset rather than a fabricated entry. The Cafe Terrace at Night description already ends in “so dif”; supply the missing text when available.
+Public artwork paths and stable slugs are preserved. The archive, image sitemap and artwork pages share the same catalogue. See [search discoverability](docs/seo.md) for metadata and indexing checks.
 
 See `docs/redesign-audit.md` for the initial audit and `docs/validation.md` for validation results and remaining dependency issues.

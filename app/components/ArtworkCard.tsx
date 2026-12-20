@@ -1,16 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Artwork } from "@/data/artworks";
+import type { ArtworkPreview } from "@/data/artworks";
 export default function ArtworkCard({
   artwork,
-  priority = false,
+  preload = false,
   headingLevel = "h3",
-  sizes = "(max-width: 767px) 100vw, 50vw",
 }: {
-  artwork: Artwork;
-  priority?: boolean;
+  artwork: ArtworkPreview;
+  preload?: boolean;
   headingLevel?: "h2" | "h3";
-  sizes?: string;
 }) {
   const Heading = headingLevel;
   return (
@@ -24,8 +22,8 @@ export default function ArtworkCard({
           alt={artwork.alt}
           width={artwork.width}
           height={artwork.height}
-          sizes={sizes}
-          priority={priority}
+          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1100px) 45vw, (min-width: 1900px) 532px, 28vw"
+          preload={preload}
         />
         <div className="artwork-caption">
           <div>

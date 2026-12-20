@@ -1,8 +1,8 @@
-import { orderedArtworks } from "@/data/artworks";
+import { artworkPreview, orderedArtworks } from "@/data/artworks";
 import { pageMetadata } from "@/data/site";
 import ArtworkArchive from "../components/ArtworkArchive";
 export const metadata = pageMetadata(
-  "Paintings",
+  "Oil and Acrylic Painting Gallery",
   "Explore paintings by Seattle artist Ritul Jain: acrylic and oil landscapes, mountain views, cats, and everyday scenes.",
   "/gallery",
 );
@@ -16,7 +16,7 @@ export default function Gallery() {
           <br />A FEW CATS, TOO.
         </p>
       </div>
-      <ArtworkArchive artworks={orderedArtworks} />
+      <ArtworkArchive artworks={orderedArtworks.map(artworkPreview)} />
     </section>
   );
 }

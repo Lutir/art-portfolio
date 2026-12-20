@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
-import type { Artwork } from "@/data/artworks";
+import type { ArtworkPreview } from "@/data/artworks";
 import ArtworkCard from "./ArtworkCard";
-export default function ArtworkArchive({ artworks }: { artworks: Artwork[] }) {
+export default function ArtworkArchive({ artworks }: { artworks: ArtworkPreview[] }) {
   const [medium, setMedium] = useState("All");
-  const visible = artworks.filter(
-    (a) => medium === "All" || a.medium.includes(medium),
-  );
+  const visible = medium === "All"
+    ? artworks
+    : artworks.filter((a) => a.medium.includes(medium));
   return (
     <>
       <div className="archive-toolbar">
@@ -33,8 +33,7 @@ export default function ArtworkArchive({ artworks }: { artworks: Artwork[] }) {
             key={artwork.id}
             artwork={artwork}
             headingLevel="h2"
-            priority={i === 0}
-            sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            preload={i === 0}
           />
         ))}
       </div>
